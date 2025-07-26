@@ -16,7 +16,12 @@
         ];
 */
 function validateMove(move, board) {
-    // Implement this at the end if you have time, otherwise you can help your teammates!
+    let rowColumnPair = move.split(",");
+    let row = Number(rowColumnPair[0]);
+    let column = Number(rowColumnPair[1]);
+    if (row > 3 || row < 1 || column > 3 || column < 3 || board[row][column] != "_") {
+        return false;
+    }
     return true;
 }
 
@@ -32,5 +37,12 @@ function validateMove(move, board) {
             - Return true
 */
 export function makeMove(board, move, player) {
+    if (validateMove(move, board)) {
+        let rowColumnPair = move.split(",");
+        let row = Number(rowColumnPair[0]);
+        let column = Number(rowColumnPair[1]);
+        board[row][column] = player;
+        return true;
+    }
     return false;
 }

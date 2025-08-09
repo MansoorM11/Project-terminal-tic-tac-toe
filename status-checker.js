@@ -22,8 +22,8 @@ function checkRow(board, player, rowNumber) {
     if (board[rowNumber][column] !== player) {
       return false;
     }
-    return true;
   }
+  return true;
 }
 
 /*
@@ -36,11 +36,11 @@ function checkRow(board, player, rowNumber) {
 */
 function checkColumn(board, player, columnNumber) {
   for (let row = 0; row < 3; row++) {
-    if (board[checkColumn][row] !== player) {
+    if (board[row][columnNumber] !== player) {
       return false;
     }
-    return true;
   }
+  return true;
 }
 
 /*
@@ -58,7 +58,11 @@ function checkDiagonal(board, player) {
     board[2][2] === player
   ) {
     return true;
-  } else if (board[0][2] === player && board[1][1] === player && board[2][0]) {
+  } else if (
+    board[0][2] === player &&
+    board[1][1] === player &&
+    board[2][0] === player
+  ) {
     return true;
   }
   return false;
